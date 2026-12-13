@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'releases/**'
+  pull_request:
+    branches:
+      - main
+      - 'releases/**'
+    paths:
+      - 'flaky-detector/**'
+      - 'results-service/**'
+      - '.github/workflows/ci.yml'
+
+
+jobs:
+  test_flaky_detector:
+    name: Test flaky-detector (Python)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults: 
+      run: 
+        working-directory: ./flaky-detector
+    steps:    
+      - name: Check out code
+        uses: actions/checkout@v7
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: flaky-detector/pyproject.toml
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev]"
+      - name: Run pytest
+        run: pytest 
+
+
+  test_results_service:
+    name: Test results-service (Go)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults: 
+      run: 
+        working-directory: ./results-service
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+      - name: Set up Go (version from go.mod)
+        uses: actions/setup-go@v7.1.0
+        with: 
+          go-version-file: results-service/go.mod
+          cache: true
+          cache-dependency-path: results-service/go.sum
+      - name: Run go vet
+        run: go vet ./...
+      - name: Run go test
+        run: go test ./...
