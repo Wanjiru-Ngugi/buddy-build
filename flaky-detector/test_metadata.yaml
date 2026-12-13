@@ -1,0 +1,8 @@
+# Facts about tests that are not in the results, keyed by test id (suite::name).
+# Copy an entry per test you want to describe. Tests not listed use the defaults
+# (not ignored, no owner).
+tests: {}
+#  "tests.test_payments::test_refund":
+#    ignore: true
+#    owner: payments-team
+#    date_added: 2026-11-30

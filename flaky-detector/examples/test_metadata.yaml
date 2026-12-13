@@ -1,0 +1,9 @@
+# Facts about tests that are not in the results, keyed by test id (suite::name).
+tests:
+  "tests.test_payments::test_refund":
+    ignore: true            # known problem, tracked elsewhere
+    owner: payments-team
+    date_added: 2026-11-30
+  "tests.test_net::test_fetch":
+    owner: platform-team
+    date_added: 2026-10-12
