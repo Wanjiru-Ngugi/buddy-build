@@ -19,6 +19,8 @@ jobs:
   build_flaky_test_tool:
     name: Build Flaky Test Tool
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     defaults: 
       run: 
         working-directory: ./flaky-detector
@@ -27,8 +29,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
-        permissions:
-          contents: read
       - name: Setup Python
         uses: actions/setup-python@v7.1.0
         with:
@@ -45,6 +45,8 @@ jobs:
   build_results_service:
     name: Build Result Service
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     defaults: 
       run: 
         working-directory: ./results-service
@@ -53,8 +55,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
-        permissions:
-          contents: read
       - name: Setup Go Environment
         uses: actions/setup-go@v7.1.0
         with: 
