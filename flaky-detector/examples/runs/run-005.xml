@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" timestamp="2026-12-01T14:00:00Z">
+    <properties>
+      <property name="run_id" value="r5"/>
+      <property name="attempt" value="1"/>
+      <property name="commit" value="c5a1b2c3d4"/>
+      <property name="branch" value="main"/>
+    </properties>
+    <testcase classname="tests.test_math" name="test_add" time="0.01"></testcase>
+    <testcase classname="tests.test_math" name="test_broken" time="0.01"><failure message="assertion failed"/></testcase>
+    <testcase classname="tests.test_net" name="test_fetch" time="0.01"></testcase>
+    <testcase classname="tests.test_net" name="test_timeout" time="0.01"><failure message="assertion failed"/></testcase>
+    <testcase classname="tests.test_cache" name="test_warm_start" time="0.01"></testcase>
+    <testcase classname="tests.test_payments" name="test_refund" time="0.01"></testcase>
+  </testsuite>
+</testsuites>

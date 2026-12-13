@@ -1,0 +1,6 @@
+# What counts as flaky. All settings are optional; these are the defaults.
+min_runs: 10                   # runs the failure-rate rule needs before judging a test
+window: 30                     # look at each test's most recent 30 runs
+fail_rate_range: [0.05, 0.95]  # flaky if the failure rate is between 5% and 95%
+same_commit_mismatch: true     # flaky if it passed and failed on the same commit
+retry_pass: true               # flaky if it failed, then passed on a retry
