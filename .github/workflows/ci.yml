@@ -32,11 +32,11 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7.1.0
         with:
-          python-version: '>=3.11'
+          python-version: '3.11'
           cache: pip
           cache-dependency-path: flaky-detector/pyproject.toml
       - name: Install Python Dependencies
-        run: pip install -e "flaky-detector[dev]"
+        run: pip install -e ".[dev]"
       - name: Run Flaky Test Tool Tests
         run: pytest 
 
@@ -59,8 +59,8 @@ jobs:
         with: 
           go-version-file: results-service/go.mod
           cache: true
-          cache_dependency-path: results-service/go.sum
+          cache-dependency-path: results-service/go.sum
       - name: Run Results Service
         run: go vet ./...
       - name: Test Results Service
-        run: go test ./..
+        run: go test ./...
