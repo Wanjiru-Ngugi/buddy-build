@@ -10,7 +10,7 @@ on:
     paths:
       - 'flaky-detector/**'
       - 'results-service/**'
-      - '.pipelines/ci.yml'
+      - '.github/workflows/ci.yml'
 
 
 cache-mode: read
